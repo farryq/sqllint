@@ -1,6 +1,6 @@
 {
   "name": "@farryq/sqllint",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Zero-dependency local SQL Injection & Dangerous Query static auditor for JS/TS/Python/Go/PHP/Java/Ruby & .sql files — catches template/concat SQLi, DELETE/UPDATE without WHERE, dynamic ORDER BY & leading-wildcard LIKE in CI.",
   "type": "module",
   "license": "MIT",

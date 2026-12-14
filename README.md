@@ -23,3 +23,20 @@ npx @farryq/sqllint . --baseline .sqllint-baseline.json --fail-on high --markdow
 ```
 
 Supports optional `.sqllintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
+
+## Inline Suppression & GitHub Action (v0.3.0)
+
+Silence vetted exceptions right at the line of code:
+```text
+// sqllint-disable-next-line RULE_ID
+# sqllint-disable-line
+```
+
+Write reports cleanly to disk with `--output report.sarif`, or use directly in GitHub Actions:
+```yaml
+- uses: farryq/sqllint@v0.3.0
+  with:
+    path: .
+    fail-on: high
+    sarif-file: sqllint.sarif
+```
