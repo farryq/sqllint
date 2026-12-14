@@ -11,3 +11,15 @@ npx @farryq/sqllint src/ --sarif > sqllint.sarif
 
 ## License
 MIT
+
+## CI Baseline Diffing & PR Markdown (v0.2.0)
+
+```bash
+# Snapshot existing findings once
+npx @farryq/sqllint . --save-baseline .sqllint-baseline.json
+
+# Fail PRs only on newly introduced issues + emit Markdown summary
+npx @farryq/sqllint . --baseline .sqllint-baseline.json --fail-on high --markdown
+```
+
+Supports optional `.sqllintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
