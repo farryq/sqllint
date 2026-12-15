@@ -111,6 +111,28 @@ export function lintSqlSource(content: string, fileLabel = "queries.ts"): Findin
         fix: "Use full-text search, pg_trgm GIN index, or prefix matching ('foo%').",
       });
     }
+
+    if (/\.\$(?:queryRawUnsafe|executeRawUnsafe)\s*\(/.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "SQL008-PRISMA-RAW-UNSAFE",
+        severity: "critical",
+        message: "Prisma $queryRawUnsafe / $executeRawUnsafe bypasses tagged-template parameterization (SQLi risk).",
+        fix: "Replace with tagged-template prisma.$queryRaw`...` / prisma.$executeRaw`...`.",
+      });
+    }
+
+    if (/\bTRUNCATE\s+TABLE\b/i.test(raw) && !/test|spec|fixture|seed/i.test(fileLabel)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "SQL009-DESTRUCTIVE-TRUNCATE",
+        severity: "high",
+        message: "TRUNCATE TABLE permanently erases all table data and bypasses row-level triggers.",
+        fix: "Restrict TRUNCATE to isolated test fixtures or gated maintenance migrations.",
+      });
+    }
   });
 
   return findings;
